@@ -36,3 +36,11 @@ Block quotes
 ```
 bq. This is a block quote
 ```
+
+## Images
+
+Images can be embedded with `[image:123]`, where 123 is the ID of the image. This embed code can also be obtained by clicking on an image. It is also possible to give the embedded image a class, depending on the template:
+
+```
+[image:123 class="small"]
+```
