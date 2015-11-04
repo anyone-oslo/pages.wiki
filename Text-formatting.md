@@ -31,6 +31,14 @@ Bullet points
 * bullet points
 ```
 
+Numbered lists
+
+```
+1. Step 1
+2. Step 2
+3. Step 3
+```
+
 Block quotes
 
 ```
