@@ -76,12 +76,12 @@ class WidgetPolicy < Policy
 end
 ```
 
-To verify your policies in a controller, use the `verify_policy` helper. Here's a sample implementation:
+To verify your policies in a controller, use the `require_authorization` helper. Here's a sample implementation:
 
 ```ruby
 class WidgetController < ApplicationController
   before_action :find_widget, only: [:show, :edit, :update, :destroy]
-  require_authentication Widget, proc { @widget }
+  require_authorization Widget, proc { @widget }
 
   ...
 
@@ -91,6 +91,17 @@ class WidgetController < ApplicationController
     @widget = Widget.find(params[:id)
   end
 end
+```
+
+The standard REST actions are assumed. Other actions can be specified manually:
+
+```ruby
+require_authorization(
+  Widget,
+  proc { @widged },
+  collection: [:index, :hidden],
+  member: [:show, :edit, :update, :destroy, :move]
+)
 ```
 
 Any unauthorised requests will now trigger a `PagesCore::NotAuthorized` error, which in production will be rendered as a 403 response with a nice "You can't do that" page.
