@@ -20,7 +20,7 @@ h3. Small headline
 Links
 
 ```
-"Manual design":http://manualdesign.no/
+"Kord":http://kord.no/
 ```
 
 Bullet points
