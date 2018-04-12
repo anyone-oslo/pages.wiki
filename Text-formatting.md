@@ -20,7 +20,7 @@ h3. Small headline
 Links
 
 ```
-"Kord":http://kord.no/
+"Anyone":http://anyone.no/
 ```
 
 Bullet points
