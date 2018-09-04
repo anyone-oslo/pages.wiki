@@ -92,7 +92,8 @@ end
 The class and instance variable are inferred from the name of the controller class, but can be specified manually:
 
 ```ruby
-require_authorization(object: Widget, instance: proc { @widget })
+require_authorization(object: Widget, 
+                      instance: proc { @widget })
 ```
 
 Any unauthorised requests will now trigger a `PagesCore::NotAuthorized` error, which in production will be rendered as a 403 response with a nice "You can't do that" page.
