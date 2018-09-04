@@ -72,7 +72,7 @@ class WidgetPolicy < Policy
 end
 ```
 
-To verify your policies in a controller, use the `require_authorization` helper. Here's a sample implementation:
+To verify your policies in a controller, you can use the `require_authorization` helper. Here's a sample implementation:
 
 ```ruby
 class WidgetController < ApplicationController
