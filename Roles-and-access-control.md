@@ -40,39 +40,35 @@ Here's a full implementation of a REST style policy for widgets:
 
 ```ruby
 class WidgetPolicy < Policy
-  module Collection
-    def index?
-      true
-    end
-
-    def new?
-      user.has_role?(:widgets)
-    end
-
-    # create? is aliased to new? by default, but can be overriden.
-    # def create?
-    #   new?
-    # end
+  def index?
+    true
   end
 
-  module Member
-    def show?
-      true
-    end
+  def new?
+    user.has_role?(:widgets)
+  end
+
+  # create? is aliased to new? by default, but can be overriden.
+  # def create?
+  #   new?
+  # end
+
+  def show?
+    true
+  end
   
-    def edit?
-      user == widget.owner or user.has_role?(:widgets)
-    end
-
-    # update? and destroy? is aliased to edit? by default, but can be overriden.
-    # def update?
-    #   edit?
-    # end
-
-    # def destroy?
-    #   edit?
-    # end
+  def edit?
+    user == widget.owner or user.has_role?(:widgets)
   end
+
+  # update? and destroy? is aliased to edit? by default, but can be overriden.
+  # def update?
+  #   edit?
+  # end
+
+  # def destroy?
+  #   edit?
+  # end
 end
 ```
 
@@ -80,8 +76,8 @@ To verify your policies in a controller, use the `require_authorization` helper.
 
 ```ruby
 class WidgetController < ApplicationController
-  before_action :find_widget, only: [:show, :edit, :update, :destroy]
-  require_authorization Widget, proc { @widget }
+  before_action :find_widget, only: %i[show edit update destroy]
+  require_authorization
 
   ...
 
@@ -93,15 +89,10 @@ class WidgetController < ApplicationController
 end
 ```
 
-The standard REST actions are assumed. Other actions can be specified manually:
+The class and instance variable are inferred from the name of the controller class, but can be specified manually:
 
 ```ruby
-require_authorization(
-  Widget,
-  proc { @widged },
-  collection: [:index, :hidden],
-  member: [:show, :edit, :update, :destroy, :move]
-)
+require_authorization(object: Widget, instance: proc { @widget })
 ```
 
 Any unauthorised requests will now trigger a `PagesCore::NotAuthorized` error, which in production will be rendered as a 403 response with a nice "You can't do that" page.
