@@ -1,4 +1,12 @@
-Roles are defined with `Role.define`:
+Roles are defined in `config/roles.yml`:
+
+```yaml
+widgets:
+  description: "Can manage widgets"
+  default: false
+```
+
+or with `Role.define`:
 
 ```ruby
 Role.define :widgets, "Can manage widgets"
