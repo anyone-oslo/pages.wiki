@@ -25,7 +25,7 @@ and create a policy for your widgets:
 ```ruby
 class WidgetPolicy < Policy
   def edit?
-    user == widget.owner or user.has_role?(:widgets)
+    user == record.owner or user.has_role?(:widgets)
   end
 end
 ```
