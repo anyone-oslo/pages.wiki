@@ -66,7 +66,7 @@ class WidgetPolicy < Policy
   end
   
   def edit?
-    user == widget.owner or user.has_role?(:widgets)
+    user == record.owner or user.has_role?(:widgets)
   end
 
   # update? and destroy? is aliased to edit? by default, but can be overriden.
